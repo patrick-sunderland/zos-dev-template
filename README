@@ -1,0 +1,6 @@
+Keyboard shortcuts: integrations with z/os:
+
+Cmd+Shift+U:    Uploads current document (JCL/CPY/ASM/etc) to MVS PDS.
+Cmd+Shift+S:    Submits current document to JES and displays the allocated JES JobBID.
+Cmd+Shift+W:    Submits current document to JES, waits for Job completion, then retrieves the Job Output logs.
+
