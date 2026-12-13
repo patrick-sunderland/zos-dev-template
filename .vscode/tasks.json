@@ -1,0 +1,92 @@
+{
+  "version": "2.0.0",
+  "inputs": [
+    {
+      "id": "targetPds",
+      "type": "pickString",
+      "description": "Select target z/OS PDS",
+      "options": [
+        "IBMUSER.JCL",
+        "IBMUSER.REXX",
+        "IBMUSER.COBOL",
+        "IBMUSER.ASM",
+        "IBMUSER.CICS",
+        "IBMUSER.SOURCE"
+      ],
+      "default": "IBMUSER.JCL"
+    },
+    {
+      "id": "zosPassword",
+      "type": "promptString",
+      "description": "Enter z/OS password for IBMUSER",
+      "password": true
+    }
+  ],
+  "tasks": [
+    {
+      "label": "Upload Active File to IBMUSER.JCL",
+      "type": "process",
+      "command": "${workspaceFolder}/zosup.sh",
+      "args": [
+        "${file}",
+        "${input:targetPds}"
+      ],
+      "options": {
+        "env": {
+          "ZOS_PASS": "${input:zosPassword}"
+        }
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Submit Active JCL to JES",
+      "type": "process",
+      "command": "${workspaceFolder}/zossub.sh",
+      "args": [
+        "${file}"
+      ],
+      "options": {
+        "env": {
+          "ZOS_PASS": "${input:zosPassword}"
+        }
+      },
+      "group": "test",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Submit Active JCL to JES and Wait",
+      "type": "process",
+      "command": "${workspaceFolder}/zossub.sh",
+      "args": [
+        "${file}",
+        "--wait"
+      ],
+      "options": {
+        "env": {
+          "ZOS_PASS": "${input:zosPassword}"
+        }
+      },
+      "group": "test",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      },
+      "problemMatcher": []
+    }
+  ]
+}

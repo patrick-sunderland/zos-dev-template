@@ -1,0 +1,23 @@
+// Place this file in:
+// ~/Library/Application Support/Code/User/keybindings.json
+// To override the default keybindings.
+[
+  {
+    "key": "cmd+shift+u",
+    "command": "workbench.action.tasks.runTask",
+    "args": "Upload Active File to IBMUSER.JCL",
+    "when": "workspaceFolder =~ /Mainframe/"
+  },
+  {
+    "key": "cmd+shift+s",
+    "command": "workbench.action.tasks.runTask",
+    "args": "Submit Active JCL to JES",
+    "when": "workspaceFolder =~ /Mainframe/"
+  },
+  {
+    "key": "cmd+shift+w",
+    "command": "workbench.action.tasks.runTask",
+    "args": "Submit Active JCL to JES and Wait",
+    "when": "workspaceFolder =~ /Mainframe/"
+  }
+]
