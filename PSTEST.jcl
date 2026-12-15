@@ -37,6 +37,8 @@
 //*                (WAIT FOR IT TO END, THEN:)                        *
 //*                S EQARMTD                                          *
 //*===================================================================*
+//* NOTE: STEP1 below has 'EXEC PGM=IEBGENERx' to force JCL a ERROR,  *
+//* replace with 'EXEC PGM=IEBGENER' to actually run the job!         *
 //STEP1    EXEC PGM=IEBGENERx
 //SYSPRINT DD   DUMMY
 //SYSIN    DD   DUMMY
